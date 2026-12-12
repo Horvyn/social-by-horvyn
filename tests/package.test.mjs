@@ -238,3 +238,57 @@ test('the whole package as it stands passes the leak check, files and history', 
   const history = spawnSync(process.execPath, ['scripts/leak-check.mjs', '--history'], { cwd: ROOT, encoding: 'utf8' })
   assert.equal(history.status, 0, history.stdout)
 })
+
+// ── /horvyn:reel and its programs (S4-F6) ────────────────────────────────────────────────────────
+import { readdirSync } from 'node:fs'
+import { listed } from '../scripts/copy-reel-programs.mjs'
+
+test('the /reel skill: the customer line\'s tools, the starters only, nothing private (S4-F6, CC114)', () => {
+  const skill = readFileSync(join(ROOT, 'skills/reel/SKILL.md'), 'utf8')
+  assert.match(skill, /^---\r?\nname: reel\r?\n/)
+  for (const tool of ['list_clients', 'client_references']) assert.ok(skill.includes(tool), tool)
+  // The commands it pre-approves are its own starters, and nothing else.
+  const allowed = skill.match(/^allowed-tools: (.*)$/m)?.[1] ?? ''
+  const rules = allowed.match(/(?:Bash|PowerShell)\([^)]*\)/g) ?? []
+  assert.ok(rules.length >= 4, allowed)
+  for (const rule of rules) {
+    assert.match(rule, /\$\{CLAUDE_SKILL_DIR\}\/programs\/(reel|install)\.(ps1|sh)"/, rule)
+  }
+  // A program it names exists, in the program list.
+  const programs = listed(readFileSync(join(ROOT, 'skills/reel/programs/CONTENTS.txt'), 'utf8'))
+  for (const name of skill.matchAll(/REEL (\w+)/g)) assert.ok(programs.includes(`${name[1]}.py`), name[1])
+  assert.deepEqual(scanText('SKILL.md', skill, { names: loadPrivateNames() ?? undefined }), [])
+})
+
+test('the /reel skill never applies one client\'s habits to another (S4-F6, CC119)', () => {
+  const skill = readFileSync(join(ROOT, 'skills/reel/SKILL.md'), 'utf8')
+  assert.match(skill, /its own\*\* past reels/)
+  assert.match(skill, /\*\*On « ok » only\*\*/)
+  assert.match(skill, /"punctuation": "keep" or "remove"/)
+  assert.doesNotMatch(skill, /speed 1\.1 unless|no comma(s)? or full stop(s)? on screen\b(?! »)/i)
+})
+
+test('the reel programs folder holds exactly the listed files, copied from horvyn-reels (CC117)', () => {
+  const folder = join(ROOT, 'skills/reel/programs')
+  const names = listed(readFileSync(join(folder, 'CONTENTS.txt'), 'utf8'))
+  assert.deepEqual(readdirSync(folder).sort(), [...names, 'CONTENTS.txt'].sort())
+  // The outside tool with no licence is never shipped (CC105).
+  for (const name of names) {
+    const text = readFileSync(join(folder, name), 'utf8')
+    assert.doesNotMatch(text, /vendor[\\/]video-edit|import skillenv|from setup import/, name)
+    assert.deepEqual(scanText(name, text, { names: loadPrivateNames() ?? undefined }), [], name)
+  }
+  // Plain ASCII for the Windows starters: PowerShell 5.1 misreads anything else.
+  for (const name of names.filter((n) => n.endsWith('.ps1'))) {
+    assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(join(folder, name), 'utf8')), name)
+  }
+})
+
+test('the /carrousel skill: the client\'s own rules, kept in the shared client folder (S4-F6 T7, CC119)', () => {
+  const skill = readFileSync(join(ROOT, 'skills/carrousel/SKILL.md'), 'utf8')
+  assert.match(skill, /## Step 2b: the client's carousel rules/)
+  assert.match(skill, /Social by Horvyn\/clients\/<folder>\/rules\.json/)
+  assert.match(skill, /\*\*Nothing is saved without their « ok »\.\*\*/)
+  // The old blanket rule is gone: a full stop is removed only by the client's own rule.
+  assert.doesNotMatch(skill, /\*\*No full stop at the end of a line\*\*/)
+})

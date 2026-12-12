@@ -41,6 +41,19 @@ supprimez-le : le paquet apporte le sien, et deux connecteurs vers la même adre
 4. Dites pour quel client, puis demandez des idées ou décrivez le post que vous voulez.
 5. Demandez autant de changements que vous voulez, puis dites à Claude de l'enregistrer.
 
+### Faire un reel
+
+1. Dans l'onglet **Code**, tapez `/horvyn:reel` et dites pour quel client.
+2. La première fois sur cet ordinateur, Claude installe les outils du montage (environ 2,3 Go,
+   quelques minutes) : rien à taper, cliquez seulement sur « Autoriser » quand Claude le demande.
+3. La première fois pour un client, Claude lit ses reels passés, vous propose son style (police,
+   couleurs, place des sous-titres) et ses règles, sur une de vos vidéos. Rien n'est gardé sans
+   votre « ok », et vous pouvez les changer à tout moment.
+4. Mettez les vidéos dans le dossier que Claude vous indique, validez le plan, et récupérez trois
+   fichiers : le reel avec texte, le même sans texte, et les sous-titres pour CapCut.
+
+Vos vidéos restent sur votre ordinateur : rien n'est envoyé.
+
 ---
 
 ## English
@@ -78,3 +91,16 @@ the package brings its own, and two connectors to the same address get in each o
    connector is not connected, type `/mcp`, choose `social-by-horvyn` and log in.
 4. Say which client, then ask for ideas or describe the post you want.
 5. Ask for as many changes as you like, then tell Claude to save it.
+
+### Make a reel
+
+1. In the **Code** tab, type `/horvyn:reel` and say which client.
+2. The first time on this computer, Claude installs the editing tools (about 2.3 GB, a few
+   minutes): nothing to type, only click « Allow » when Claude asks.
+3. The first time for a client, Claude reads its past reels and proposes its look (font, colours,
+   where the subtitles sit) and its rules, on one of your videos. Nothing is kept without your
+   « ok », and you can change them at any time.
+4. Put the videos in the folder Claude names, approve the plan, and get three files: the reel with
+   text, the same without text, and the subtitles for CapCut.
+
+Your videos stay on your computer: nothing is sent.

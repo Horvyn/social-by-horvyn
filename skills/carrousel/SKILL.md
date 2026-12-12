@@ -47,8 +47,9 @@ what it says in plain words, in their language, and stop that step. Never invent
 
 **Commands on the computer.** Only `curl.exe` is ever run (it exists on every Mac and on Windows 10
 and 11; write `curl.exe` on Windows, where plain `curl` means another command in PowerShell, and
-`curl` on a Mac). Work files go in a folder `.horvyn-carrousel/` in the current folder: create it,
-and empty it at the start of each run.
+`curl` on a Mac), plus, once per run, the one line of step 2b that names the person's app-data
+folder. Work files go in a folder `.horvyn-carrousel/` in the current folder: create it, and empty
+it at the start of each run.
 
 ## Step 1: which client
 
@@ -77,6 +78,53 @@ Call `client_references` with the client id, `kind: "carousel"`, `page: 1`. Read
 Keep from page 1: the **Brand** (colours, font names, `Publishing language`), the tone and rules,
 « what works », the looks counted and the usual style. The words of the past slides are the model
 for the voice: their length, rhythm, « vous » or « tu », jokes.
+
+## Step 2b: the client's carousel rules
+
+Each client has **its own rules**, read from its own past carousels and approved by the person. No
+rule from another client or another person is ever applied (for example « no full stop at the end of
+a line » is a rule only if this client's own carousels show it, or the person asks for it).
+
+**Where they are kept.** One file per client on this computer, shared with `/horvyn:reel`:
+`<app data>/Social by Horvyn/clients/<folder>/rules.json`, where `<folder>` is the client's name in
+lowercase, accents and apostrophes removed, every run of other characters turned into one `-`,
+no `-` at either end (« Le Fromage d'Or » → `le-fromage-dor`). `<app data>` is, on Windows, the
+folder this one line prints in PowerShell: `[Environment]::GetFolderPath('LocalApplicationData')`
+(from Git Bash: `echo "$LOCALAPPDATA"`); on a Mac, `~/Library/Application Support`.
+Read and write the file with your own file tools (never a shell command). It holds a `carousel`
+part (yours) and may hold a `reel` part (`/horvyn:reel`'s): **never change the other part**.
+
+**The file has a `carousel` part:** use it in step 5 and say in one line FR « Je suis les règles de
+<client> (dites « change les règles » pour les modifier). » EN « I follow <client>'s rules (say
+« change the rules » to edit them). » Go to step 3.
+
+**No `carousel` part yet (the first carousel for this client on this computer):**
+
+1. **Read the past carousels** of step 2 and write the client's rules from what they show, each with
+   what it was read from: number of slides (usual range), length of the big line (words), length of
+   the small line, a full stop at the end of a line or not, capital letters (all caps or not),
+   « vous » or « tu », emoji or not, how slide 1 hooks and how the last slide closes, the looks it
+   mixes. Only what the carousels show: a rule they do not show is not written.
+2. **A client with no past carousel:** propose short rules from the Brand and the tone only, and say
+   so: FR « <client> n'a pas encore de carrousel publié : ces règles viennent seulement de son style
+   dans l'app. » EN « <client> has no published carousel yet: these rules come only from its style
+   in the app. »
+3. **Show them** in plain words, one line each, and ask
+   FR « Voici les règles des carrousels de <client>, tirées de ses carrousels passés : <règles>. Je
+   les garde ? Dites « ok », ou ce qu'il faut changer. »
+   EN « Here are <client>'s carousel rules, read from its past carousels: <rules>. Shall I keep
+   them? Say « ok », or what to change. »
+   A change they give is made. **Nothing is saved without their « ok ».**
+4. **Save** them in the file's `carousel` part:
+   `{ "carousel": { "approved": "<YYYY-MM-DD>", "source": "past carousels" or "brand only", "rules": [ "<one rule per line, in the person's language>" ], "punctuation": "keep" or "remove" } }`
+   (`punctuation`: `remove` only when the rules say no full stop at the end of a line). Keep the
+   file's other parts as they are.
+
+**« Change the rules » at any time** (FR « change les règles », « modifie les règles »): show the
+saved rules, make the change they ask, show the result, and save it after their « ok », as in 3
+and 4. A correction they make during a carousel (« never all caps for this client ») is asked once:
+FR « Je l'ajoute aux règles de <client> pour les prochains carrousels ? » EN « Shall I add it to
+<client>'s rules for the next carousels? »
 
 ## Step 3: the client's template and folder
 
@@ -201,7 +249,9 @@ EN « Reply « ok »: I create the carousel in your Canva (a design of <n> pages
   client's past carousels of that type close.
 - Texts in the client's voice and publishing language, like the words of its past slides. Big line
   at most 3 lines, small line at most 2; too long means shorter words, never a smaller font. The
-  small line may be empty. **No full stop at the end of a line** (`?`, `!`, `…` are fine).
+  small line may be empty. **Follow the client's rules of step 2b** (slide count, line lengths,
+  capitals, « vous » or « tu »); no full stop at the end of a line only when its rules say
+  `"punctuation": "remove"`.
 - **Humour on the product and the job, never on a person** (no joke about someone's body, hair,
   age or looks). Read each line against its photo.
 - **Look, per slide, chosen by looking at the photo** where the words will sit. Never white words
@@ -350,6 +400,8 @@ The person's « ok » on the table is the go for all of this: no second question
 
 ## Never
 
+- Never apply a rule the client's own carousels or the person did not give (step 2b), and never
+  save the rules without the person's « ok ».
 - Never change the client's template after it is made (step 3): only copy its page.
 - Never create a text box, draw a shape or change a font on a carousel: only what `carousel_plan`
   lists.

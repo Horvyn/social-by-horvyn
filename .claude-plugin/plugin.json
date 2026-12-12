@@ -1,7 +1,7 @@
 {
   "name": "horvyn",
   "displayName": "Social by Horvyn",
-  "description": "Write Instagram post ideas and posts for your clients with the Social by Horvyn app's own instructions, and save them as drafts in the app. Command: /horvyn:post",
+  "description": "Write Instagram post ideas and posts for your clients with the Social by Horvyn app's own instructions, and save them as drafts in the app. Commands: /horvyn:post, /horvyn:carrousel, /horvyn:reel",
   "author": { "name": "Horvyn" },
   "homepage": "https://social.horvyn.com",
   "repository": "https://github.com/horvyn/social-by-horvyn"

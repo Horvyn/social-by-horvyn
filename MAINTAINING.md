@@ -37,6 +37,19 @@ runs by itself:
 Without a name list (the file or the secret) it refuses everything. Never skip it with `--no-verify`.
 If a key ever reaches this repository, it counts as burned: switch it off and make a new one.
 
+## The reel programs
+
+`skills/reel/programs/` is a COPY, never edited here. Its source is the private repository
+`horvyn-reels`, branch `customers`. To update it: run that repository's tests on Windows
+(`py -3 -m unittest discover -s tests`), then
+
+```sh
+node scripts/copy-reel-programs.mjs <path to horvyn-reels on branch customers>
+```
+
+The copy takes exactly the files listed in `skills/reel/programs/CONTENTS.txt` and removes any other;
+a package test checks the folder against the list, and the leak check reads every file.
+
 ## Before every push
 
 ```sh

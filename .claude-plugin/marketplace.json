@@ -6,7 +6,7 @@
     {
       "name": "horvyn",
       "source": "./",
-      "description": "Instagram post ideas and posts from the Social by Horvyn app. Command: /horvyn:post"
+      "description": "Instagram post ideas and posts from the Social by Horvyn app. Commands: /horvyn:post, /horvyn:carrousel, /horvyn:reel"
     }
   ]
 }

@@ -1,0 +1,21 @@
+# The project's own Python tools for /reel (stage 3), installed in .venv/ (ignored by git):
+#   Windows:          py -3 -m venv .venv        then  .venv\Scripts\python.exe -m pip install -r requirements.txt
+#   Apple-chip Mac:   python3.14 -m venv .venv   then  .venv/bin/python -m pip install -r requirements.txt
+#   Intel Mac:        python3.13 -m venv .venv   then  .venv/bin/python -m pip install -r requirements.txt
+# Exact versions of the main tools, so every computer installs the same ones (plan E1, OV-E9);
+# only onnxruntime differs on an Intel Mac (below). The packages they pull in are not pinned yet
+# (TODOS: lock file).
+# av is held at 16.1.0: av 19 changed how files are opened and faster-whisper 1.2.1 breaks on it
+# (checked 2026-11-10: "open() got an unexpected keyword argument 'metadata_errors'").
+faster-whisper==1.2.1      # speech-to-text (open source, runs on this computer)
+ctranslate2==4.8.5         # the engine faster-whisper runs on
+av==16.1.0                 # video/sound reader used by faster-whisper
+tokenizers==0.23.3
+# onnxruntime has no Intel Mac package after 1.23.2, and that one needs Python 3.13 at most and
+# macOS 13 or newer (PyPI, read 2026-11-12). The first Mac it ran on is a 2018 Intel MacBook Pro, so an Intel
+# Mac gets 1.23.2 (the condition after ";" is the standard way to say "only on these computers").
+onnxruntime==1.31.1; sys_platform != "darwin" or platform_machine != "x86_64"
+onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"
+huggingface_hub==2.4.0     # downloads the speech model once into .models/
+numpy==2.5.4
+fonttools==4.68.0          # reads font files: checks a client's fonts and makes static weights

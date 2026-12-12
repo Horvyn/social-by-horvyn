@@ -1,0 +1,9 @@
+#!/bin/sh
+# Before every commit: refuse anything private, and refuse a real e-mail as the author.
+#
+# IN PLAIN ENGLISH: this repository is public, so a check after the push would be too late.
+# This runs on the laptop before the commit is even made. Turned on once per computer with:
+#   git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+node scripts/leak-check.mjs --author || exit 1
+node scripts/leak-check.mjs --staged || exit 1

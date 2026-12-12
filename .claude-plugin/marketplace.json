@@ -1,0 +1,12 @@
+{
+  "name": "social-by-horvyn",
+  "description": "Social by Horvyn for Claude: write Instagram posts for your clients with the app's own instructions.",
+  "owner": { "name": "Horvyn" },
+  "plugins": [
+    {
+      "name": "horvyn",
+      "source": "./",
+      "description": "Instagram post ideas and posts from the Social by Horvyn app. Command: /horvyn:post"
+    }
+  ]
+}

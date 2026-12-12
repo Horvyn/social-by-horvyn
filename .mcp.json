@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "social-by-horvyn": {
+      "type": "http",
+      "url": "https://social.horvyn.com/api/claude"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# On every push: the leak check on the files and on the whole history, then the tests.
+# The same check runs on the laptop before every commit and push (.githooks/); this is the
+# second net (plan-claude-connector.md, CC49). The private-name list comes from the repository
+# secret LEAK_PRIVATE_NAMES (GitHub hides it, logs included); without it the check fails.
+name: Leak check and tests
+on: [push]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      LEAK_PRIVATE_NAMES: ${{ secrets.LEAK_PRIVATE_NAMES }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Files
+        run: node scripts/leak-check.mjs --files
+      - name: History
+        run: node scripts/leak-check.mjs --history --all
+      - name: Tests
+        run: node --test "tests/*.test.mjs"

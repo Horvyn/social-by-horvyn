@@ -1,0 +1,20 @@
+#!/bin/sh
+# Before every push: only `main` may be pushed, and none of the commits being pushed may hold
+# anything private: not in their files, their messages or their author names.
+#
+# IN PLAIN ENGLISH: on a public repository, a pushed branch is public at once and stays public
+# after a revert, so only `main`, the version customers get, is ever pushed (plan CC49, CC51).
+# What is checked is the commits themselves, read from git, not the files on this computer.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+ZERO=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" != "refs/heads/main" ]; then
+    echo "REFUSED: only main is pushed to this public repository (not $remote_ref)."
+    exit 1
+  fi
+  [ "$local_sha" = "$ZERO" ] && continue
+  if [ "$remote_sha" = "$ZERO" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  node scripts/leak-check.mjs --history "$range" || exit 1
+done
+exit 0

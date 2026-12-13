@@ -58,7 +58,9 @@ SAFE_ZONE = {'top': 220, 'bottom_y': 1470, 'side': 35, 'right_column': 100, 'rig
 
 VIDEO_TYPES = ('.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi')
 FFMPEG_TIMEOUT_S = 1800           # the longest any single ffmpeg run may take (a long rush, a full render)
-SLUG = re.compile(r'^[a-z0-9][a-z0-9-]{0,63}$')      # a client folder name: lowercase, digits, dashes
+SLUG = re.compile(r'[a-z0-9][a-z0-9-]{0,63}')        # a client folder name: lowercase, digits, dashes
+# A reel's folder name, as analyze_rushes makes it: the date, then the short name (and -2, -3...).
+REEL_NAME = re.compile(r'\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,60}')
 
 
 class ReelError(Exception):
@@ -126,7 +128,7 @@ def reels():
 def check_slug(slug):
     """Stop with a plain message unless `slug` is a plain client folder name (lowercase letters,
     digits and dashes): it becomes part of folder paths, so nothing else is accepted."""
-    if not SLUG.match(str(slug)):
+    if not SLUG.fullmatch(str(slug)):
         raise ReelError(f'"{slug}" is not a client folder name (lowercase letters, digits and dashes only; '
                         'slug_for() makes one from a client\'s name).')
     return str(slug)
@@ -176,6 +178,30 @@ def reel_rules(slug):
 def client_reels(slug):
     """A client's folder in the reels folder: <reels>/<client>/ (inbox/ and one folder per reel)."""
     return reels() / check_slug(slug)
+
+
+def reel_dir(slug, name):
+    """A reel's folder from its client and its name (<reels>/<client>/<date>-<short name>), after
+    checking both: the programs take these two plain words, never a path, so no folder name with
+    spaces or apostrophes ever has to be quoted on a command line (S4-F6 review)."""
+    if not REEL_NAME.fullmatch(str(name)):
+        raise ReelError(f'"{name}" is not a reel name (like 2026-12-12-mont-dor).')
+    return client_reels(slug) / name
+
+
+def reel_from_args(words):
+    """The reel a program was given: <client> <reel name> (how /horvyn:reel calls it), or one reel
+    folder path (by hand)."""
+    if len(words) == 2:
+        return reel_dir(words[0], words[1])
+    return Path(words[0])
+
+
+def note_file(slug, name):
+    """A small file Claude writes for a program, in the client's working folder in the kit:
+    <kit>/work/<client>/<name>. Free text (titles, video names, reasons) reaches the programs this
+    way, never on a command line where an apostrophe would break the quoting."""
+    return kit() / 'work' / check_slug(slug) / name
 
 
 def inbox(slug):

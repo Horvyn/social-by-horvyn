@@ -1,7 +1,11 @@
 """sample_frame.py: one picture showing a proposed reel look on the person's own video (S4-F6, CC109).
 
 How to run it (with the kit's own Python, through the reel starter):
-    <kit python> sample_frame.py <client> '<video file in the inbox>' '<title>' '<subtitle>' [seconds]
+    <kit python> sample_frame.py <client>
+  It reads <kit>/work/<client>/sample.json, which Claude writes with its own file tools:
+    {"video": "<a file name in the inbox>", "title": "<a title>", "subtitle": "<a sentence>", "at": 2}
+  (free text never goes on the command line, where an apostrophe would break the quoting).
+  By hand: sample_frame.py <client> '<video>' '<title>' '<subtitle>' [seconds]
 
 What it does, in plain words:
   Before a client's look is saved, the person sees what it will really give. This takes one moment
@@ -79,12 +83,19 @@ def sample(slug, video_name, title, subtitle, at=2.0, say=print):
 def main(argv):
     """The command line: one sample picture, or a plain reason why not."""
     rc.utf8_output()
-    if len(argv) not in (4, 5):
-        print("Usage: sample_frame.py <client> '<video in the inbox>' '<title>' '<subtitle>' [seconds]")
+    if len(argv) not in (1, 4, 5):
+        print("Usage: sample_frame.py <client>   (reads sample.json)   or   <client> '<video>' '<title>' '<subtitle>' [seconds]")
         return 2
     try:
-        at = float(argv[4]) if len(argv) == 5 else 2.0
-        target = sample(argv[0], argv[1], argv[2], argv[3], at)
+        if len(argv) == 1:
+            asked = rc.read_json(rc.note_file(argv[0], 'sample.json'))
+            if not isinstance(asked, dict):
+                raise rc.ReelError('sample.json must be {"video": ..., "title": ..., "subtitle": ...}.')
+            target = sample(argv[0], str(asked.get('video', '')), str(asked.get('title', '')),
+                            str(asked.get('subtitle', '')), float(asked.get('at', 2.0)))
+        else:
+            at = float(argv[4]) if len(argv) == 5 else 2.0
+            target = sample(argv[0], argv[1], argv[2], argv[3], at)
     except ValueError:
         print('Stopped: the moment must be a number of seconds (for example 2.5).')
         return 1

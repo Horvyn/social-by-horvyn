@@ -10,8 +10,9 @@ What it does, in plain words, each step skipped when it is already done (so runn
 repairs what is missing and changes nothing else; S4-F6 CC104):
   1. SPACE: checks there is enough free space for what is still missing, BEFORE downloading
      anything (F6-C4), and says how much is needed.
-  2. PACKAGES: the speech tool and the font tool (requirements.txt, exact versions) into the kit's
-     Python, through uv.
+  2. PACKAGES: the speech tool and the font tool into the kit's Python, through uv, from
+     requirements.lock: every package, the ones they pull in included, at one exact version and
+     with its fingerprint (a package whose file differs is refused; S4-F6 review, security).
   3. FFMPEG: the video tool, a ready-made build pinned to one version and one checksum (a
      fingerprint of the file): Windows from gyan.dev's own releases, a Mac from
      ffmpeg.martin-riedl.de (CC103). A file whose fingerprint differs is refused and deleted:
@@ -172,7 +173,7 @@ def check_space(kit, missing, free=None):
 
 def install_packages(uv, python, requirements, run=subprocess.run):
     """The speech tool and the font tool, exact versions, into the kit's Python (uv)."""
-    done = run([str(uv), 'pip', 'install', '--python', str(python), '-r', str(requirements)],
+    done = run([str(uv), 'pip', 'install', '--python', str(python), '--require-hashes', '-r', str(requirements)],
                capture_output=True, encoding='utf-8', errors='replace')
     if done.returncode != 0:
         tail = rc.last_line(done.stderr or done.stdout)
@@ -288,9 +289,9 @@ def install(uv, kit=None, requirements=None, run=subprocess.run, fetch=download,
     kit.mkdir(parents=True, exist_ok=True)
     python = Path(sys.executable)
     requirements = Path(requirements) if requirements else next(
-        (p for p in (HERE / 'requirements.txt', HERE.parent / 'requirements.txt') if p.is_file()), None)
+        (p for p in (HERE / 'requirements.lock', HERE.parent / 'requirements.lock') if p.is_file()), None)
     if requirements is None:
-        raise Stop('requirements.txt is missing next to the reel programs: reinstall the Social by Horvyn package.')
+        raise Stop('requirements.lock is missing next to the reel programs: reinstall the Social by Horvyn package.')
     pins = FFMPEG[computer()]
     env = dict(os.environ, **{rc.KIT_ENV: str(kit), 'PYTHONUTF8': '1'})
 
@@ -305,7 +306,8 @@ def install(uv, kit=None, requirements=None, run=subprocess.run, fetch=download,
     missing = missing_parts(kit, pins['programs'], model_present, packages_present)
     need = check_space(kit, missing, free)
     if need:
-        say(f'About {need / GB:.1f} GB to download and unpack; a few minutes on a good connection.')
+        say(f'Needs about {need / GB:.1f} GB of free space while installing (the kit ends near 2.3 GB); '
+            'a few minutes on a good connection.')
     say('Speech tool...')
     install_packages(uv, python, requirements, run)              # fast when already there
     say('ffmpeg...')

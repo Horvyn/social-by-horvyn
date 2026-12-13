@@ -254,9 +254,15 @@ def main(argv):
     notes_file = None
     if len(argv) == 4 and argv[2] == '--pace-notes':
         notes_file, argv = argv[3], argv[:2]
+    elif len(argv) == 3 and argv[2] == '--pace':        # the pace notes Claude wrote in pace.json
+        try:
+            notes_file, argv = rc.note_file(argv[0], 'pace.json'), argv[:2]
+        except rc.ReelError as problem:
+            print(f'Stopped: {problem}')
+            return 1
     if len(argv) != 2:
-        print("Usage: analyze_rushes.py <client> '<short-name>' [--pace-notes <file.json>]   "
-              "(e.g. acme-bakery 'mont-dor')")
+        print("Usage: analyze_rushes.py <client> <short-name> [--pace | --pace-notes <file.json>]   "
+              "(e.g. acme-bakery mont-dor --pace)")
         return 2
     try:
         notes = read_pace_notes(notes_file) if notes_file else None

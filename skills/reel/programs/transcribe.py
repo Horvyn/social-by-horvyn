@@ -36,6 +36,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reel_common as rc  # noqa: E402
 
 MODEL_SIZE = 'medium'                 # E2: better French words; measured 25 s for 30 s of speech (2026-11-10)
+# The model's exact version (a commit of Systran/faster-whisper-medium on Hugging Face, the one checked
+# since 2026-11-10): every computer gets these same files, never whatever the site serves that day
+# (S4-F6 review, security).
+MODEL_REVISION = '08e178d48790749d25932bbc082711ddcfdfbc4f'
 SAMPLE_RATE = 16000
 MIN_SPEECH_S = 2.0                    # the rule above
 MIN_WORDS = 5
@@ -85,7 +89,7 @@ def hub_settings(environ=os.environ):
 def model_present(folder=None):
     """True when the speech model's main file is in the kit (it is looked at, not loaded)."""
     folder = Path(folder) if folder else rc.models()
-    return any(folder.glob(f'models--*faster-whisper-{MODEL_SIZE}/snapshots/*/model.bin'))
+    return any(folder.glob(f'models--*faster-whisper-{MODEL_SIZE}/snapshots/{MODEL_REVISION}/model.bin'))
 
 
 def load_model():
@@ -102,7 +106,7 @@ def load_model():
             raise rc.ReelError(f'the speech model is not in the kit ({rc.models()}): {rc.REINSTALL}.')
         try:
             _MODEL = WhisperModel(MODEL_SIZE, device='cpu', compute_type='int8',
-                                  download_root=str(rc.models()), local_files_only=True)
+                                  download_root=str(rc.models()), local_files_only=True, revision=MODEL_REVISION)
         except Exception as problem:          # a damaged model file, not enough memory...
             raise rc.ReelError(f'the speech model could not be loaded ({type(problem).__name__}: {problem}): '
                                f'{rc.REINSTALL}.') from None
@@ -124,7 +128,7 @@ def download_model(say=print):
     rc.models().mkdir(parents=True, exist_ok=True)
     say('Downloading the speech model (about 1.5 GB, once)...')
     try:
-        fetch(MODEL_SIZE, cache_dir=str(rc.models()))
+        fetch(MODEL_SIZE, cache_dir=str(rc.models()), revision=MODEL_REVISION)
     except Exception as problem:          # no connection, disk full, the site busy...
         raise rc.ReelError(f'the speech model could not be downloaded ({type(problem).__name__}: {problem}). '
                            'Check the internet connection and the free disk space (about 1.5 GB), then run '

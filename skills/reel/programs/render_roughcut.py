@@ -889,11 +889,11 @@ def render(reel, brand=None, inbox=None, fonts=None, say=print, rules=None):
 def main(argv):
     """The command line: renders one reel folder, or says in plain words why it cannot."""
     rc.utf8_output()
-    if len(argv) != 1:
-        print('Usage: render_roughcut.py <reel folder>')
+    if len(argv) not in (1, 2):
+        print('Usage: render_roughcut.py <client> <reel name>   (or one reel folder)')
         return 2
     try:
-        candidate = render(argv[0])
+        candidate = render(rc.reel_from_args(argv))
     except rc.ReelError as problem:
         print(f'Stopped: {problem}')
         return 1

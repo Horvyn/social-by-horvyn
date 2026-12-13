@@ -1,10 +1,10 @@
 # The reel programs shipped with /horvyn:reel (S4-F6, CC101, CC117).
 #
 # These files are COPIED, never edited here: their source is the private repository horvyn-reels,
-# branch customers (folder scripts/, and requirements.txt at its top). To update them:
+# branch customers (folder scripts/, and requirements.txt and requirements.lock at its top). To update them:
 #     node scripts/copy-reel-programs.mjs <path to a horvyn-reels checkout on branch customers>
-# The copy takes exactly the files below; a package test checks this folder holds exactly them
-# plus this list. Run horvyn-reels' own tests before each copy (MAINTAINING.md).
+# The copy takes exactly the files below and writes each one's fingerprint to CONTENTS.sha256; a
+# package test checks this folder holds exactly them, byte for byte. Run horvyn-reels' own tests before each copy (MAINTAINING.md).
 reel_common.py
 analyze_rushes.py
 transcribe.py
@@ -20,3 +20,4 @@ install.sh
 reel.ps1
 reel.sh
 requirements.txt
+requirements.lock

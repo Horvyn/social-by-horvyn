@@ -10,13 +10,23 @@
 //
 // Usage:   node scripts/copy-reel-programs.mjs <path to horvyn-reels, on branch customers>
 // Then:    node --test "tests/*.test.mjs"   (the package test checks the folder against the list)
-import { readFileSync, readdirSync, copyFileSync, rmSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, copyFileSync, rmSync, existsSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PROGRAMS = join(ROOT, 'skills', 'reel', 'programs')
 const LIST = 'CONTENTS.txt'
+const SUMS = 'CONTENTS.sha256'
+// Files at the top of horvyn-reels; every other one is in its scripts/ folder.
+const AT_TOP = ['requirements.txt', 'requirements.lock']
+
+/** A file's SHA-256 fingerprint, as text, with Windows line ends made Unix ones (git stores them so). */
+export function fingerprint(bytes) {
+  const text = Buffer.from(bytes).toString('latin1').replace(/\r\n/g, '\n')
+  return createHash('sha256').update(Buffer.from(text, 'latin1')).digest('hex')
+}
 
 /** The file names in the list: one per line, comments (#) and blank lines skipped. */
 export function listed(text) {
@@ -35,8 +45,7 @@ function main(argv) {
   }
   const names = listed(readFileSync(join(PROGRAMS, LIST), 'utf8'))
   for (const name of names) {
-    // requirements.txt sits at the top of horvyn-reels; every other file in its scripts/ folder.
-    const from = name === 'requirements.txt' ? join(source, name) : join(source, 'scripts', name)
+    const from = AT_TOP.includes(name) ? join(source, name) : join(source, 'scripts', name)
     if (!existsSync(from)) {
       console.error(`Missing in horvyn-reels: ${from}`)
       process.exitCode = 1
@@ -45,8 +54,9 @@ function main(argv) {
     copyFileSync(from, join(PROGRAMS, name))
   }
   for (const name of readdirSync(PROGRAMS)) {
-    if (name !== LIST && !names.includes(name)) rmSync(join(PROGRAMS, name), { recursive: true, force: true })
+    if (name !== LIST && name !== SUMS && !names.includes(name)) rmSync(join(PROGRAMS, name), { recursive: true, force: true })
   }
+  writeFileSync(join(PROGRAMS, SUMS), names.map((n) => `${fingerprint(readFileSync(join(PROGRAMS, n)))}  ${n}\n`).join(''))
   console.log(`Copied ${names.length} files into skills/reel/programs/.`)
 }
 

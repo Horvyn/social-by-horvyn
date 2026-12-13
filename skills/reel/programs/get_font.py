@@ -99,6 +99,8 @@ def get_font(slug, family, weight, opener=urllib.request.urlopen, say=print):
     to use in the look). Raises ReelError in plain words."""
     from fontTools.ttLib import TTFont
     from fontTools.varLib import instancer
+    if not re.fullmatch(r'[A-Za-z0-9 ]{1,60}', str(family)):
+        raise rc.ReelError(f'"{family}" is not a font family name (letters, digits and spaces only).')
     weight = int(weight)
     if weight not in WEIGHT_NAMES:
         raise rc.ReelError('the weight must be one of 100, 200, ... 900 (400 = regular, 700 = bold).')

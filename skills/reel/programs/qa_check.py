@@ -449,17 +449,27 @@ def main(argv):
     """The command line: checks one reel folder, prints PASS/FAIL per check, delivers or not."""
     rc.utf8_output()
     if not argv:
-        print('Usage: qa_check.py <reel folder> [--override check="reason"] ...')
+        print('Usage: qa_check.py <client> <reel name> [--overrides]   (or <reel folder> [--override check="reason"] ...)')
         return 2
-    reel, texts, rest = argv[0], [], argv[1:]
+    words = [w for w in argv if not w.startswith('--')]
+    plain = 2 if len(words) >= 2 and not argv[1].startswith('--') and rc.REEL_NAME.fullmatch(argv[1]) else 1
+    texts, rest, from_file = [], argv[plain:], False
     while rest:
         if rest[0] == '--override' and len(rest) > 1:
             texts.append(rest[1])
             rest = rest[2:]
+        elif rest[0] == '--overrides':                 # the reasons Claude wrote in overrides.json
+            from_file, rest = True, rest[1:]
         else:
             print(f'Unknown option: {rest[0]}')
             return 2
     try:
+        reel = rc.reel_from_args(argv[:plain])
+        if from_file:
+            saved = rc.read_json(rc.work_dir(reel) / 'overrides.json')
+            if not isinstance(saved, dict):
+                raise rc.ReelError('overrides.json must be {"<check>": "<reason>"}.')
+            texts += [f'{name}={reason}' for name, reason in saved.items()]
         passed, results = check(reel, overrides=parse_overrides(texts))
     except rc.ReelError as problem:
         print(f'Stopped: {problem}')

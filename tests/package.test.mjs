@@ -241,7 +241,7 @@ test('the whole package as it stands passes the leak check, files and history', 
 
 // ── /horvyn:reel and its programs (S4-F6) ────────────────────────────────────────────────────────
 import { readdirSync } from 'node:fs'
-import { listed } from '../scripts/copy-reel-programs.mjs'
+import { listed, fingerprint } from '../scripts/copy-reel-programs.mjs'
 
 test('the /reel skill: the customer line\'s tools, the starters only, nothing private (S4-F6, CC114)', () => {
   const skill = readFileSync(join(ROOT, 'skills/reel/SKILL.md'), 'utf8')
@@ -271,7 +271,12 @@ test('the /reel skill never applies one client\'s habits to another (S4-F6, CC11
 test('the reel programs folder holds exactly the listed files, copied from horvyn-reels (CC117)', () => {
   const folder = join(ROOT, 'skills/reel/programs')
   const names = listed(readFileSync(join(folder, 'CONTENTS.txt'), 'utf8'))
-  assert.deepEqual(readdirSync(folder).sort(), [...names, 'CONTENTS.txt'].sort())
+  assert.deepEqual(readdirSync(folder).sort(), [...names, 'CONTENTS.txt', 'CONTENTS.sha256'].sort())
+  // Byte for byte what the copy script wrote: a hand edit, or a copy from another place, fails (review).
+  const sums = Object.fromEntries(readFileSync(join(folder, 'CONTENTS.sha256'), 'utf8').trim().split('\n')
+    .map((line) => line.split(/\s+/)).map(([sum, name]) => [name, sum]))
+  assert.deepEqual(Object.keys(sums).sort(), [...names].sort())
+  for (const name of names) assert.equal(fingerprint(readFileSync(join(folder, name))), sums[name], name)
   // The outside tool with no licence is never shipped (CC105).
   for (const name of names) {
     const text = readFileSync(join(folder, name), 'utf8')
@@ -291,4 +296,18 @@ test('the /carrousel skill: the client\'s own rules, kept in the shared client f
   assert.match(skill, /\*\*Nothing is saved without their « ok »\.\*\*/)
   // The old blanket rule is gone: a full stop is removed only by the client's own rule.
   assert.doesNotMatch(skill, /\*\*No full stop at the end of a line\*\*/)
+})
+
+test('the /reel skill promises exactly the speeds and punctuation rules the render accepts (review)', () => {
+  const skill = readFileSync(join(ROOT, 'skills/reel/SKILL.md'), 'utf8')
+  const render = readFileSync(join(ROOT, 'skills/reel/programs/render_roughcut.py'), 'utf8')
+  const speeds = render.match(/^SPEEDS = \(([^)]*)\)/m)[1].split(',').map((s) => s.trim()).filter(Boolean)
+  const punctuation = render.match(/^PUNCTUATION = \(([^)]*)\)/m)[1].match(/'([a-z]+)'/g).map((s) => s.slice(1, -1))
+  assert.deepEqual(speeds, ['1.0', '1.1', '1.25'])
+  for (const line of skill.split('\n').filter((l) => /1\.0, 1\.1 or 1\.25/.test(l))) assert.match(line, /1\.0, 1\.1 or 1\.25/)
+  assert.ok(skill.includes('1.0, 1.1 or 1.25'))
+  assert.deepEqual(punctuation, ['keep', 'remove'])
+  assert.ok(skill.includes('"punctuation": "keep" or "remove"'))
+  // free text never on a command line (review): no starter call carries a quoted sentence or a path
+  for (const call of skill.matchAll(/`REEL [^`]*`/g)) assert.doesNotMatch(call[0], /'<(reel folder|title|a spoken|video)/, call[0])
 })

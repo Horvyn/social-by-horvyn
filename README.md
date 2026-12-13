@@ -41,6 +41,18 @@ supprimez-le : le paquet apporte le sien, et deux connecteurs vers la même adre
 4. Dites pour quel client, puis demandez des idées ou décrivez le post que vous voulez.
 5. Demandez autant de changements que vous voulez, puis dites à Claude de l'enregistrer.
 
+### Faire un carrousel
+
+1. Dans l'onglet **Code**, tapez `/horvyn:carrousel` et dites pour quel client. Canva doit être
+   connecté à Claude.
+2. La première fois pour un client, Claude lit ses carrousels passés et vous propose ses règles
+   (nombre de slides, texte par slide, ponctuation, structure). Rien n'est gardé sans votre « ok »,
+   et vous pouvez les changer à tout moment.
+3. La première fois, Claude crée aussi le modèle du client dans votre Canva ; vous choisissez la
+   police et le bandeau de couleur en quelques clics, depuis un lien.
+4. Donnez vos photos ou vidéos, validez la proposition : le carrousel est créé et vérifié dans votre
+   Canva.
+
 ### Faire un reel
 
 1. Dans l'onglet **Code**, tapez `/horvyn:reel` et dites pour quel client.
@@ -91,6 +103,18 @@ the package brings its own, and two connectors to the same address get in each o
    connector is not connected, type `/mcp`, choose `social-by-horvyn` and log in.
 4. Say which client, then ask for ideas or describe the post you want.
 5. Ask for as many changes as you like, then tell Claude to save it.
+
+### Make a carousel
+
+1. In the **Code** tab, type `/horvyn:carrousel` and say which client. Canva must be connected to
+   Claude.
+2. The first time for a client, Claude reads its past carousels and proposes its rules (number of
+   slides, text per slide, punctuation, structure). Nothing is kept without your « ok », and you can
+   change them at any time.
+3. The first time, Claude also makes the client's template in your Canva; you choose the font and
+   the colour band in a few clicks, from a link.
+4. Give your photos or videos and approve the proposal: the carousel is built and checked in your
+   Canva.
 
 ### Make a reel
 

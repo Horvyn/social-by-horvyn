@@ -1,10 +1,9 @@
-# The project's own Python tools for /reel (stage 3), installed in .venv/ (ignored by git):
-#   Windows:          py -3 -m venv .venv        then  .venv\Scripts\python.exe -m pip install -r requirements.txt
-#   Apple-chip Mac:   python3.14 -m venv .venv   then  .venv/bin/python -m pip install -r requirements.txt
-#   Intel Mac:        python3.13 -m venv .venv   then  .venv/bin/python -m pip install -r requirements.txt
+# The reel programs' own Python tools. The install (install_kit.py) does not read this file: it
+# installs from requirements.lock, made from this file, where every package, the indirect ones
+# included, is pinned with its fingerprint. Change a version here, then remake the lock:
+#   uv pip compile requirements.txt --universal --generate-hashes -o requirements.lock
 # Exact versions of the main tools, so every computer installs the same ones (plan E1, OV-E9);
-# only onnxruntime differs on an Intel Mac (below). The packages they pull in are not pinned yet
-# (TODOS: lock file).
+# only onnxruntime differs on an Intel Mac (below).
 # av is held at 16.1.0: av 19 changed how files are opened and faster-whisper 1.2.1 breaks on it
 # (checked 2026-11-10: "open() got an unexpected keyword argument 'metadata_errors'").
 faster-whisper==1.2.1      # speech-to-text (open source, runs on this computer)
@@ -16,6 +15,6 @@ tokenizers==0.23.3
 # Mac gets 1.23.2 (the condition after ";" is the standard way to say "only on these computers").
 onnxruntime==1.31.1; sys_platform != "darwin" or platform_machine != "x86_64"
 onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"
-huggingface_hub==2.4.0     # downloads the speech model once into .models/
+huggingface_hub==2.4.0     # downloads the speech model once, during the install, into the kit
 numpy==2.5.4
 fonttools==4.68.0          # reads font files: checks a client's fonts and makes static weights

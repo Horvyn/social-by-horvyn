@@ -263,7 +263,7 @@ def style_errors(brand, fonts_dir):
     except ImportError:
         # without the font tool the font files cannot be read, but every typed value is still checked
         available = None
-        errors.append('the font tool (fontTools) is missing: run /reel, its tool check gives the line.')
+        errors.append("the font tool (fontTools) is missing: run the reel tools' install again.")
     for style in STYLES:
         block = captions.get(style)
         if not isinstance(block, dict):

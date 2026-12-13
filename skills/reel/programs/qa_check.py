@@ -1,11 +1,14 @@
 """qa_check.py: checks a rendered reel automatically and delivers it ONLY if every check passes
 (stage 3, step 5 of /reel).
 
-How to run it (with the kit's own Python; PowerShell or zsh alike; the path in quotes):
-    <kit python> qa_check.py "<reels>/<client>/<reel folder>"
-  To accept a failed check on purpose, render again, then check with a written reason (it is saved
-  with the result). Only black, frozen, silence and length can be accepted this way:
-    ... qa_check.py "<reel folder>" --override 'frozen=held shot of the cheese, on purpose'
+How to run it (through the starter reel.ps1 or reel.sh, which uses the kit's own Python):
+    qa_check <client> <reel name>
+  To accept a failed check on purpose, write the reasons in overrides.json in the reel's work folder
+  ({"frozen": "held shot of the cheese, on purpose"}), render again, then check with --overrides
+  (the reasons are saved with the result; free text never goes on the command line). Only black,
+  frozen, silence and length can be accepted this way:
+    qa_check <client> <reel name> --overrides
+  (The older form, a reel folder path and --override 'check=reason', still works.)
 
 <work> below is the reel's working folder in the kit, <kit>/work/<client>/<reel folder>.
 The checks, each with its margin (plan E8, OV-4), on the files in <work>/candidate/:

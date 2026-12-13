@@ -56,15 +56,18 @@ supprimez-le : le paquet apporte le sien, et deux connecteurs vers la même adre
 ### Faire un reel
 
 1. Dans l'onglet **Code**, tapez `/horvyn:reel` et dites pour quel client.
-2. La première fois sur cet ordinateur, Claude installe les outils du montage (environ 2,3 Go,
-   quelques minutes) : rien à taper, cliquez seulement sur « Autoriser » quand Claude le demande.
-3. La première fois pour un client, Claude lit ses reels passés, vous propose son style (police,
-   couleurs, place des sous-titres) et ses règles, sur une de vos vidéos. Rien n'est gardé sans
-   votre « ok », et vous pouvez les changer à tout moment.
-4. Mettez les vidéos dans le dossier que Claude vous indique, validez le plan, et récupérez trois
-   fichiers : le reel avec texte, le même sans texte, et les sous-titres pour CapCut.
+2. La première fois sur cet ordinateur, Claude installe les outils du montage (il faut environ 3 Go
+   d'espace libre, quelques minutes) : rien à taper, cliquez seulement sur « Autoriser » quand
+   Claude le demande.
+3. Mettez les vidéos dans le dossier que Claude vous indique.
+4. La première fois pour un client, Claude lit ses reels passés et vous propose son style (police,
+   couleurs, place des sous-titres) et ses règles, montrés sur une de vos vidéos. Rien n'est gardé
+   sans votre « ok », et vous pouvez les changer à tout moment.
+5. Validez le plan, et récupérez trois fichiers : le reel avec texte, le même sans texte, et les
+   sous-titres pour CapCut.
 
-Vos vidéos restent sur votre ordinateur : rien n'est envoyé.
+Vos vidéos ne sont jamais envoyées en ligne. Claude voit seulement quelques petites images fixes et
+les paroles écrites, pour préparer le montage.
 
 ---
 
@@ -119,12 +122,14 @@ the package brings its own, and two connectors to the same address get in each o
 ### Make a reel
 
 1. In the **Code** tab, type `/horvyn:reel` and say which client.
-2. The first time on this computer, Claude installs the editing tools (about 2.3 GB, a few
-   minutes): nothing to type, only click « Allow » when Claude asks.
-3. The first time for a client, Claude reads its past reels and proposes its look (font, colours,
-   where the subtitles sit) and its rules, on one of your videos. Nothing is kept without your
-   « ok », and you can change them at any time.
-4. Put the videos in the folder Claude names, approve the plan, and get three files: the reel with
-   text, the same without text, and the subtitles for CapCut.
+2. The first time on this computer, Claude installs the editing tools (about 3 GB of free space
+   needed, a few minutes): nothing to type, only click « Allow » when Claude asks.
+3. Put the videos in the folder Claude names.
+4. The first time for a client, Claude reads its past reels and proposes its look (font, colours,
+   where the subtitles sit) and its rules, shown on one of your videos. Nothing is kept without
+   your « ok », and you can change them at any time.
+5. Approve the plan, and get three files: the reel with text, the same without text, and the
+   subtitles for CapCut.
 
-Your videos stay on your computer: nothing is sent.
+Your videos are never uploaded. Claude only sees a few small still pictures and the spoken words,
+written down, to plan the cut.

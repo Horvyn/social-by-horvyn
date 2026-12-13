@@ -62,12 +62,12 @@ Run `REEL doctor`. Its last line is `READY` or `NOT READY`.
 - `READY`: go to step 2.
 - **The first time** (the line `STATUS kit MISSING`, or the starter says the tools are not installed):
   say, before anything is downloaded,
-  FR « La première fois, j'installe les outils du montage sur cet ordinateur : environ 2,3 Go, quelques
-  minutes avec une bonne connexion. Il faut un Mac sous macOS 13 ou plus récent (14 sur un Mac à puce
+  FR « La première fois, j'installe les outils du montage sur cet ordinateur : il faut environ 3 Go
+  d'espace libre, quelques minutes avec une bonne connexion. Il faut un Mac sous macOS 13 ou plus récent (14 sur un Mac à puce
   Apple), ou Windows 10 ou 11. Rien n'est installé ailleurs que dans votre dossier. Je lance
   l'installation ? »
-  EN « The first time, I install the editing tools on this computer: about 2.3 GB, a few minutes on a
-  good connection. It needs macOS 13 or newer (14 on an Apple-chip Mac), or Windows 10 or 11.
+  EN « The first time, I install the editing tools on this computer: about 3 GB of free space
+  needed, a few minutes on a good connection. It needs macOS 13 or newer (14 on an Apple-chip Mac), or Windows 10 or 11.
   Nothing is installed outside your own folder. Shall I start the install? »
   On yes, run in the background:
   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}/programs/install.ps1"`
@@ -275,7 +275,9 @@ sample, and after their « ok » it applies to this reel and the next ones (step
 
 - Never apply a rule that the client's own reels or the person did not give, and never save a look
   or rules without the person's « ok ».
-- Never send a video, a picture or a transcript anywhere: everything stays on this computer.
+- Never upload a video, a picture or a transcript anywhere (no web site, no storage, no app): they
+  stay on this computer. Only what you look at yourself to plan the cut (stills, contact sheets, the
+  written words) is seen by you, inside this conversation.
 - Never run a command other than the starters and the install of this skill, and never ask the
   person to type one.
 - Never delete a video: moving to `old-rushes/` is the only way one leaves the inbox.

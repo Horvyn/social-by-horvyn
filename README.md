@@ -22,10 +22,12 @@ Claude ne publie jamais rien sur Instagram : c'est vous qui publiez.
 
 ### Installer (une seule fois)
 
-1. Dans l'application Claude, ouvrez **Customize**, puis **Plugins**.
-2. Choisissez **Add**, puis **Add marketplace**, et tapez : `horvyn/social-by-horvyn`
-3. Installez le plugin **horvyn** (Social by Horvyn).
-4. Activez **Sync automatically** pour ce marketplace. Vous recevrez ainsi chaque amélioration sans
+1. Dans l'application Claude, ouvrez **Plugins** dans la barre de gauche (l'ancien menu
+   **Personnaliser**, ou **Customize** en anglais).
+2. Choisissez **Ajouter**, puis **Ajouter une place de marché** et **Ajouter à partir d'un
+   référentiel**, et tapez : `horvyn/social-by-horvyn`
+3. Ouvrez **Découvrir**, choisissez le plugin **horvyn** (Social by Horvyn) et cliquez sur **Ajouter**.
+4. Activez la synchronisation automatique (**Sync automatically**) pour cette place de marché. Vous recevrez ainsi chaque amélioration sans
    rien faire. Sans cela, il faudra cliquer de temps en temps sur **Check for updates**.
 
 Si vous aviez déjà ajouté à la main un connecteur vers `https://social.horvyn.com/api/claude`,
@@ -89,9 +91,10 @@ Claude never publishes anything to Instagram: you publish.
 
 ### Install (once)
 
-1. In the Claude application, open **Customize**, then **Plugins**.
-2. Choose **Add**, then **Add marketplace**, and type: `horvyn/social-by-horvyn`
-3. Install the **horvyn** plugin (Social by Horvyn).
+1. In the Claude application, open **Plugins** in the left sidebar (the former **Customize** menu).
+2. Choose **Add**, then **Add marketplace** and **Add from a repository**, and type:
+   `horvyn/social-by-horvyn`
+3. Open **Discover**, choose the **horvyn** plugin (Social by Horvyn) and click **Add**.
 4. Turn on **Sync automatically** for this marketplace. You then get every improvement without doing
    anything. Without it, click **Check for updates** from time to time.
 

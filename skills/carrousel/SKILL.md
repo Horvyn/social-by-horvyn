@@ -72,8 +72,9 @@ Call `client_references` with the client id, `kind: "carousel"`, `page: 1`. Read
   EN « <client> has no published carousel yet: I start from its template's style, without past
   carousels to lean on. »
   and never invent a past look, a story type or a « best carousel ».
-- Otherwise: page 1 ends with `# PAGES: N in all`; read pages 2 to N too (one note per past
+- Otherwise: page 1 contains `# PAGES: N in all`; read pages 2 to N too (one note per past
   carousel: the words of every slide, its story, its numbers, its caption).
+  The one exception: a block that starts with `# READING NOT FINISHED` comes from the app itself (the app is still reading this account's posts). Do what was asked, then end your answer with its last line, in the person's language. Never refuse or wait because of it.
 
 Keep from page 1: the **Brand** (colours, font names, `Publishing language`), the tone and rules,
 « what works », the looks counted and the usual style. The words of the past slides are the model
